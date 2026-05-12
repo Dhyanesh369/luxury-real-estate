@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import Navbar from "@/components/sections/Navbar";
+import WhatsAppCTA from "@/components/ui/WhatsAppCTA";
+import PageTransition from "@/components/animations/PageTransition";
+import GlobalParticles from "@/components/animations/GlobalParticles";
+import CustomCursor from "@/components/ui/CustomCursor";
+import Preloader from "@/components/ui/Preloader";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
-  title: "Agency Template | Premium Digital Experiences",
-  description: "High-end, conversion-focused website template built with Next.js and Tailwind CSS.",
+  title: "Aethelgard | Ultra-Luxury Real Estate",
+  description: "Exclusive properties for the ultra-high-net-worth individual.",
 };
 
 export default function RootLayout({
@@ -17,13 +23,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased">
-      <body className={`${inter.className} min-h-full flex flex-col bg-background text-foreground`}>
+    <html lang="en" className={`dark antialiased ${inter.variable} ${playfair.variable}`}>
+      <body className="bg-background text-foreground selection:bg-foreground/20 selection:text-foreground lg:cursor-none">
+        <Preloader />
+        <div className="noise-overlay" />
+        <CustomCursor />
         <SmoothScroll />
+        <GlobalParticles />
         <Navbar />
         <main className="flex-grow">
-          {children}
+          <PageTransition>
+            {children}
+          </PageTransition>
         </main>
+        <WhatsAppCTA />
       </body>
     </html>
   );
