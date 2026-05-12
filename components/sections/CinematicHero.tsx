@@ -179,6 +179,8 @@ const LuxuryForm = () => (
   </motion.div>
 );
 
+const CloudAny = Cloud as any;
+
 export default function CinematicHero() {
   return (
     <section className="relative h-svh w-full bg-[#030303] overflow-hidden">
@@ -192,7 +194,7 @@ export default function CinematicHero() {
             <Sparkles count={50} scale={20} size={1.2} speed={0.3} color="#d4af37" opacity={0.2} />
             
             {/* Rectified Clouds with valid props */}
-            <Cloud 
+            <CloudAny 
               opacity={0.05} 
               speed={0.1} 
               segments={20}
@@ -201,7 +203,7 @@ export default function CinematicHero() {
               position={[0, 15, -15]} 
               color="#d4af37" 
             />
-            <Cloud 
+            <CloudAny 
               opacity={0.05} 
               speed={0.2} 
               segments={20}
