@@ -190,8 +190,26 @@ export default function CinematicHero() {
           <Suspense fallback={null}>
             <PoolScene />
             <Sparkles count={50} scale={20} size={1.2} speed={0.3} color="#d4af37" opacity={0.2} />
-            <Cloud opacity={0.05} speed={0.1} position={[0, 15, -15]} color="#d4af37" />
-            <Cloud opacity={0.05} speed={0.2} position={[10, 10, -20]} color="#d4af37" />
+            
+            {/* Rectified Clouds with valid props */}
+            <Cloud 
+              opacity={0.05} 
+              speed={0.1} 
+              segments={20}
+              bounds={[15, 2, 2]} 
+              volume={10}
+              position={[0, 15, -15]} 
+              color="#d4af37" 
+            />
+            <Cloud 
+              opacity={0.05} 
+              speed={0.2} 
+              segments={20}
+              bounds={[10, 2, 2]} 
+              volume={5}
+              position={[10, 10, -20]} 
+              color="#d4af37" 
+            />
             
             <ambientLight intensity={0.15} />
             <pointLight position={[20, 20, 20]} intensity={1} color="#d4af37" />
