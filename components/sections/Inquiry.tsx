@@ -27,7 +27,7 @@ function NightEntranceScene() {
   return (
     <group ref={group}>
       {/* Heavy Night Fog */}
-      <fogExp2 attach="fog" color="#020202" density={0.06} />
+      <fogExp2 attach="fog" args={["#020202", 0.06]} />
       
       {/* Minimal Ambient Light */}
       <ambientLight intensity={0.05} />
