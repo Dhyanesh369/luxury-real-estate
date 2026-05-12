@@ -55,7 +55,7 @@ function Scene() {
       <ambientLight intensity={0.8} />
       <pointLight position={[10, 10, 10]} intensity={2.5} color="#d4af37" />
       <pointLight position={[-10, -10, -10]} intensity={1} color="#444" />
-      <fog attach="fog" args={["#050505", 10, 50]} />
+      <primitive object={new THREE.Fog('#050505', 10, 50)} attach="fog" />
       
       {/* Monolith Journey */}
       <BackgroundMonolith url="/videos/oceanfront villa.mp4" position={[0, 0, 0]} scale={[width * 0.9, height * 0.9]} isVideo />

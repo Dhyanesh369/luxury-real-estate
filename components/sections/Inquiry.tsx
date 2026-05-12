@@ -27,7 +27,7 @@ function NightEntranceScene() {
   return (
     <group ref={group}>
       {/* Heavy Night Fog */}
-      <fogExp2 attach="fog" args={["#020202", 0.06]} />
+      <primitive object={new THREE.FogExp2('#020202', 0.06)} attach="fog" />
       
       {/* Minimal Ambient Light */}
       <ambientLight intensity={0.05} />
